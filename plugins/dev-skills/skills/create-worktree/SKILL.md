@@ -1,42 +1,28 @@
 ---
 name: create-worktree
-description: Create an isolated git worktree and switch the session into it. Use when the user asks to start, create, or work in a worktree, or when project instructions require the current task to run in one.
-argument-hint: "[name]"
+description: Create a new isolated Git worktree and continue working there. Use when the user invokes create-worktree or asks to create and switch to a new worktree, with an optional name.
 ---
 
-Create a new git worktree and move the session into it, so the task runs on an isolated checkout and branch instead of the shared working copy.
+# Create worktree
 
-## When to Use
+Adapted from the user's Claude `/create-worktree` command. Create a new worktree immediately without routine follow-up questions. An optional name follows the invocation; otherwise generate a short random name.
 
-- The user explicitly says "worktree" (start, create, use, work in a worktree).
-- Project instructions (`AGENTS.md`, `CLAUDE.md`, memory) require the task to run in a worktree, typically because several agents work the same repo in parallel.
+1. From the current working directory, identify the repository root, current HEAD, and existing worktrees using Git. Remember the original directory for a later return. Read applicable repository instructions.
+2. Use the supplied name as a simple directory slug, normalizing spaces and unsafe path characters to hyphens. Never interpret it as a path or shell code. Generate a random slug when omitted. Use branch `codex/<slug>` and a sibling directory `<repository-directory-name>-worktrees/<slug>` outside the source checkout. Validate the branch with `git check-ref-format --branch` and resolve the destination to an absolute path. If either exists, append a short random suffix; never overwrite or reuse an existing worktree.
+3. Run `git -C <source-root> worktree add -b <branch> <absolute-destination> HEAD`, quoting each argument correctly for the active shell. Check the exit status before continuing. Branch from the current committed HEAD; leave uncommitted and untracked source files in place, and mention this briefly if the source is dirty. Do not stash, reset, commit, fetch, copy secrets, install dependencies, or launch another agent during worktree creation.
+4. Verify the destination with `git -C <destination> rev-parse --show-toplevel` and `git -C <destination> branch --show-current`. Read its applicable instructions. Use this absolute destination as the explicit `workdir` for every subsequent shell call and as the base for file edits, searches, tests, and Git operations. A shell `cd` does not persist across tool calls. Preserve this working-directory choice in any continuation summary.
+5. Report concisely:
+   - `Path: <absolute path>`
+   - `Branch: <branch>`
+   - `I'll run subsequent commands in this worktree.`
 
-Do not create a worktree for an ordinary branch or feature request. A plain `git checkout -b` is the right tool unless isolation was explicitly asked for.
+Do not claim the app's workspace or session metadata changed: this skill changes where the agent performs work, not the UI's project root. Do not promise Claude's `EnterWorktree` or `ExitWorktree` tools. When the user later asks to leave, return to the saved source directory and keep the worktree unless removal is requested. Never automatically remove a worktree when a task finishes.
 
-## Process
+## Implementation completion
 
-1. Treat any argument as the worktree name. With no argument, let the tool generate a random one.
-2. In Claude Code, call the `EnterWorktree` tool. Pass `name` when the user supplied one, otherwise call it with no parameters. Never pass `path`: this workflow only creates new worktrees, it never enters an existing one.
-3. In agents without that tool, run `git worktree add .claude/worktrees/<name> -b <branch>` from the repository root and treat that directory as the working directory for the rest of the task.
-4. Report back in two short lines, `Path: <absolute path>` and `Branch: <branch name>`, then one line saying the session is now inside the worktree and that leaving it (keep or remove) happens at the end of the work.
-5. Run every later command from the worktree. Do not change directory back to the original checkout.
+Whenever implementation is completed in this worktree, always open a pull request against the repository's default branch before reporting the task finished. This is the user's standing instruction: commit, push, and create the PR without another routine confirmation. A request only to create a worktree does not require an empty PR.
 
-Create the worktree immediately. Do not ask follow-up questions first, and do not run other tools in the same step.
-
-## Working Inside the Worktree
-
-- The git stash stack is shared with the main checkout and every other worktree. Prefer a temporary WIP commit over `git stash`. If a stash is unavoidable, push it with a unique message and restore it by SHA rather than popping it.
-- Commit the work on the worktree branch before leaving, otherwise removing the worktree discards it.
-
-## Leaving
-
-- `ExitWorktree` with `keep` preserves the directory and branch for later.
-- `ExitWorktree` with `remove` deletes both, and refuses while uncommitted changes or unmerged commits exist unless the discard is confirmed.
-- Outside Claude Code the equivalent is `git worktree remove <path>` once the branch is merged or no longer needed.
-
-## Red Flags
-
-- Creating a worktree nobody asked for.
-- Passing `path` to `EnterWorktree` and silently reusing an existing worktree.
-- Running the task from the original checkout after the worktree exists.
-- Removing a worktree that still holds uncommitted work.
+1. Verify the implementation using the repository's required checks, review the diff, and commit the task changes following repository conventions.
+2. Query the hosting service for the repository's current default branch; do not assume `main`, `master`, or the branch from which the worktree was created.
+3. Push the worktree branch and open a PR with the default branch explicitly set as its base. If an open PR already exists for this branch, update it instead of creating a duplicate. Describe the final behavior and validation results; follow repository authorship and attribution rules.
+4. Verify the PR's URL and base branch, then include the link in the final response. Keep the worktree; opening a PR does not authorize merging it. If publication fails, report the concrete blocker and remaining action rather than claiming the task is complete.
