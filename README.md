@@ -123,6 +123,7 @@ Both Codex and Claude Code read each skill's `name` and `description` metadata t
 | Implementing code | `incremental-implementation` |
 | Writing or changing tests | `test-driven-development` |
 | Browser UI verification | `browser-testing-with-devtools` |
+| End-to-end user journey QA with screenshots and independent critique cycles | `qa` |
 | Broken tests, builds, or behavior | `debugging-and-error-recovery` |
 | Reviewing before merge | `code-review-and-quality` |
 | Security-sensitive work | `security-and-hardening` |
@@ -170,6 +171,7 @@ Both Codex and Claude Code read each skill's `name` and `description` metadata t
 | Skill | Purpose |
 |---|---|
 | [browser-testing-with-devtools](plugins/dev-skills/skills/browser-testing-with-devtools/SKILL.md) | Verify browser behavior with DevTools MCP |
+| [qa](plugins/dev-skills/skills/qa/SKILL.md) | Map user journeys (create/edit/delete/iterate, by agent and by hand), run each in the real UI with screenshots, and iterate with an independent critic |
 | [debugging-and-error-recovery](plugins/dev-skills/skills/debugging-and-error-recovery/SKILL.md) | Reproduce, localize, fix, and guard failures |
 
 ### Review
