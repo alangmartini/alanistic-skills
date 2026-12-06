@@ -128,6 +128,7 @@ Both Codex and Claude Code read each skill's `name` and `description` metadata t
 | Security-sensitive work | `security-and-hardening` |
 | Performance-sensitive work | `performance-optimization` |
 | Capturing release notes | `create-changelog-fragment` |
+| PR description without the cloud footer (knowledge only) | `cloud-pr-description` |
 | Preparing a version release | `create-version-release` |
 | Preparing a release | `shipping-and-launch` |
 
