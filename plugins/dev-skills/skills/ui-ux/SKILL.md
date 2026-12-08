@@ -105,6 +105,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - Paridade entre superficies: o que existe no web/portal tambem tem de existir no app, e vice-versa.
 - Defaults uteis: nada pre-escolhido arbitrariamente (ex.: primeiro item da lista); entradas opcionais de verdade (pode nao ter texto nem parametro, so um botao de executar).
 - Tudo que a UI faz tambem e possivel pelo agente (ferramenta/MCP do produto). A UI nao pode ter capacidade que o agente nao tem.
+- **Ligar uma integracao e um clique.** Conectar o produto a outro app (ex.: expor um servidor MCP para outro cliente) nao pode pedir arquivo criado a mao, reinicio, instalar dependencia nem comando no terminal. Um botao primario faz tudo (liga, registra no outro app, testa), o estado aparece na mesma linha (ligado / registrado / teste ok, com o motivo se falhar) e os passos curtos de uso ficam **na mesma tela**. O comando manual para quem prefere o terminal e nivel 3, dobrado.
 
 ## 7. Texto
 
@@ -145,6 +146,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - Zoom que afeta o app inteiro quando a pessoa queria so o canvas.
 - Texto longo explicando a tela; erro cru ou codigo interno visivel; jargao interno.
 - Card em que so o titulo e clicavel.
+- Integracao que pede arquivo a mao, reinicio ou comando no terminal para ligar.
 - Metadados ou atalhos repetidos embaixo de cada item; dica ou sugestao como cartao no fluxo, sem X e sem "Nao mostrar mais".
 
 ## Verification
