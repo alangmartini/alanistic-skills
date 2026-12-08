@@ -122,6 +122,7 @@ Both Codex and Claude Code read each skill's `name` and `description` metadata t
 | Producing a single-file interactive HTML report | `html-output` *(output-skills)* |
 | Implementing code | `incremental-implementation` |
 | Writing or changing tests | `test-driven-development` |
+| Designing, changing, or reviewing any screen (information tiers, hierarchy, navigation, creation chats) | `ui-ux` |
 | Browser UI verification | `browser-testing-with-devtools` |
 | End-to-end user journey QA with screenshots and independent critique cycles | `qa` |
 | Broken tests, builds, or behavior | `debugging-and-error-recovery` |
@@ -165,6 +166,7 @@ Both Codex and Claude Code read each skill's `name` and `description` metadata t
 | [context-engineering](plugins/dev-skills/skills/context-engineering/SKILL.md) | Give Codex the right context at the right time |
 | [source-driven-development](plugins/dev-skills/skills/source-driven-development/SKILL.md) | Ground implementation choices in source docs |
 | [frontend-ui-engineering](plugins/dev-skills/skills/frontend-ui-engineering/SKILL.md) | Build accessible, production-quality UI |
+| [ui-ux](plugins/dev-skills/skills/ui-ux/SKILL.md) | Decide what goes where on a screen: information tiers (level 1-4), one primary action per area, navigation, side-panel creation chats, short copy |
 | [api-and-interface-design](plugins/dev-skills/skills/api-and-interface-design/SKILL.md) | Design stable contracts and boundaries |
 
 ### Verify
