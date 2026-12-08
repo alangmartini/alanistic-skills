@@ -116,6 +116,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 
 - Teste a tela em 100%, 125%, 150% e 200% de escala e numa janela baixa. Nada essencial rola para fora, nada corta o titulo.
 - Quando faltar espaco, recolha por tier (secao 1): nivel 4, depois 3.
+- Acao principal a vista sem rolar: em painel ao lado, painel que gruda, popover e dialogo, os campos de entrada e as acoes principais (Enviar, Salvar, Confirmar) aparecem inteiros na janela sem rolar a pagina, num notebook 1366x768 com zoom de 150% (911x459 de CSS). O que cresce (historico, lista) rola por dentro; o campo e os botoes ficam fixos. Nunca dimensione um painel com `calc(100vh - Npx)` adivinhando o que fica acima dele. Automatize a conferencia (medida de DOM nesse tamanho) no teste de layout e na validacao: clique por seletor rola sozinho e esconde o defeito.
 
 ## Processo
 
@@ -128,6 +129,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 
 ## Red flags
 
+- Enviar, Salvar ou campo que so aparece rolando a pagina; painel com altura `calc(100vh - Npx)`.
 - Dois botoes primarios na mesma area.
 - Contador de tempo fora do botao que ele bloqueia; aviso ou explicacao entre dois botoes.
 - Vaos verticais diferentes entre campos do mesmo formulario; rotulo colado no campo ou na ajuda de cima; gap avulso por tela em vez do token de espaco compartilhado.
@@ -144,6 +146,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 
 ## Verification
 
+- [ ] Campos e acoes principais de paineis, popovers e dialogos a vista sem rolar em 911x459 (1366x768 com zoom de 150%).
 - [ ] Existe uma tabela de tiers e a ordem visual bate com ela.
 - [ ] Um so primario e um so Cancelar por area.
 - [ ] Contagem regressiva dentro do botao; avisos abaixo de todos os botoes.
