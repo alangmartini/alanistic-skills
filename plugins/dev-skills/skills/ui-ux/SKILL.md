@@ -72,6 +72,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - Fica num **painel ao lado da tela** que ele altera (redimensionavel), e as mudancas aparecem **em tempo real** na tela.
 - Nao aparece na lista de conversas comuns. Aparece na tela de onde saiu, com "Voltar para <tela>", e o historico dele e nivel 4.
 - O agente preenche sozinho os campos derivados (titulo, descricao). Descricao **curtissima**: poucas palavras por mudanca, bullets no maximo.
+- **Todo campo de conversa com agente usa o mesmo compositor do chat principal**, inclusive em paineis laterais: mesmo visual, botao de enviar, envio com Enter e **anexos** (mandar um arquivo de referencia, receber e abrir o arquivo que o agente produziu). Nunca uma textarea crua com redimensionador; se o compositor principal ganhar algo, todos ganham.
 - Tudo que esse chat faz continua possivel por um chat comum usando o conector/ferramenta do produto.
 
 ## 5. Interacao
@@ -127,6 +128,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - Historico, conversas antigas ou aviso informativo no meio da tela, acima ou entre o conteudo principal.
 - Controle solto/flutuando sem ancora visual; botoes desalinhados.
 - Chat de criacao com seletor de conectores, prompt pre-preenchido ou aberto como conversa comum.
+- Campo de chat com agente que e uma textarea crua, sem botao de enviar ou sem anexos.
 - Tela sem Voltar; edicao in-section que empurra a lista; criacao que recomeca do zero.
 - Zoom que afeta o app inteiro quando a pessoa queria so o canvas.
 - Texto longo explicando a tela; erro cru; jargao interno.
@@ -141,6 +143,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - [ ] Nivel 4 (historico, conversas, avisos) fora da area principal.
 - [ ] Voltar/Avancar funcionam e lembram o objeto aberto.
 - [ ] Chats de criacao: sem seletores, campo vazio, ferramentas fixas, painel ao lado, mudanca ao vivo, fora da lista comum.
+- [ ] Todo campo de chat com agente usa o compositor do chat principal (visual, enviar, anexos).
 - [ ] Cards clicaveis por inteiro; nada desalinhado ou flutuando.
 - [ ] Prints a 100% e 150% conferidos.
 - [ ] Textos curtos, sem jargao, erros com acao.
