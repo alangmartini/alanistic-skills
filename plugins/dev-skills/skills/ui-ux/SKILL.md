@@ -50,6 +50,11 @@ Como aplicar:
 - Nada "flutuando no meio do nada": todo controle pertence visualmente a algo (o "+" de adicionar etapa fica grudado na seta/no fim do fluxo, nao solto no canvas).
 - **Contagem regressiva fica dentro do botao que ela bloqueia** (ex.: "Abrir de novo em 47 s" no proprio botao, desabilitado ate zerar). Tempo que bloqueia uma acao e nivel 1: e o que a pessoa precisa saber para agir, entao ganha mais enfase que o texto em volta.
 - **Avisos e explicacoes ficam abaixo de todos os botoes da acao**, nunca entre eles. A sequencia e: informacao principal, botoes (primario e Cancelar juntos), depois o aviso em tom menor.
+- **Acoes do conteiner separadas das acoes dos itens.** O que age sobre a lista inteira (adicionar, importar, exportar) fica na barra do titulo da lista; o que age sobre um item fica dentro do item. Nunca os dois na mesma linha ou empilhados um sobre o outro.
+- **O estado nao se repete.** Se o selo da linha ja diz "Conectado como X", dentro dela so vai o que o selo nao diz (quando foi verificado, detalhes), em tom menor.
+- **Acao ja feita perde o lugar.** "Entrar de novo" com a sessao valida vai para o "..."; volta como primario quando a sessao expira. Acao secundaria ou destrutiva tambem vai para o "...".
+- **Resultado de operacao concluida e nivel 4.** "Instalacao concluida", tempo decorrido, arquivos copiados: so aparecem durante a operacao ou numa falha; o selo de estado ja diz que terminou.
+- **Sem botao de diagnostico por item.** O caminho de suporte e um so (o pacote de suporte do produto); numa falha, ofereca-o junto do erro.
 - Escolhas curtas que abrem a partir de um botao (lista de itens para marcar, "o que voce quer mudar?") viram **popover flutuante** ancorado no botao, que fecha com clique fora ou Esc, em vez de uma secao inline que empurra a pagina.
 - Visual de referencia: limpo, tipo ferramentas como Plain/Linear. Quando o Alan citar uma referencia, estude a composicao dela (pode abrir e capturar), siga a estrutura e nao copie marca.
 
@@ -129,6 +134,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - Controle solto/flutuando sem ancora visual; botoes desalinhados.
 - Chat de criacao com seletor de conectores, prompt pre-preenchido ou aberto como conversa comum.
 - Campo de chat com agente que e uma textarea crua, sem botao de enviar ou sem anexos.
+- Mesmo estado dito duas vezes na linha; "concluido em Xs" ou contagem de arquivos em destaque depois que a operacao terminou.
 - Tela sem Voltar; edicao in-section que empurra a lista; criacao que recomeca do zero.
 - Zoom que afeta o app inteiro quando a pessoa queria so o canvas.
 - Texto longo explicando a tela; erro cru; jargao interno.
