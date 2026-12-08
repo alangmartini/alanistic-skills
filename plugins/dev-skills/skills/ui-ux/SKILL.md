@@ -90,6 +90,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - Campo que aceita variaveis/marcadores tem um "?" ao lado listando todas as variaveis possiveis, com inserir em um clique.
 - Sempre haja **Salvar** explicito quando ha edicao, alem de Executar; e um "Executar agora" quando o objeto roda.
 - Selecao multipla para acoes em lote (excluir/mover varios); pastas/grupos para organizar listas que crescem.
+- **Campo de edicao nunca perde o que a pessoa digita.** Re-render, atualizacao de dados ou poll nao podem sobrescrever o rascunho nem tirar o foco/cursor; o texto so e trocado por fora quando a pessoa salva ou descarta. O campo nao volta ao tamanho original ao perder o foco, cresce sozinho com o conteudo (sem alca de redimensionar) e usa o mesmo visual do compositor do chat principal.
 - Clique nunca se perde: a tela nao se redesenha entre apertar e soltar o mouse.
 
 ## 6. Fluxos e consistencia
@@ -134,6 +135,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - Controle solto/flutuando sem ancora visual; botoes desalinhados.
 - Chat de criacao com seletor de conectores, prompt pre-preenchido ou aberto como conversa comum.
 - Campo de chat com agente que e uma textarea crua, sem botao de enviar ou sem anexos.
+- Campo de edicao que reseta o texto ou o tamanho enquanto a pessoa escreve ou ao clicar fora.
 - Mesmo estado dito duas vezes na linha; "concluido em Xs" ou contagem de arquivos em destaque depois que a operacao terminou.
 - Tela sem Voltar; edicao in-section que empurra a lista; criacao que recomeca do zero.
 - Zoom que afeta o app inteiro quando a pessoa queria so o canvas.
@@ -150,6 +152,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - [ ] Voltar/Avancar funcionam e lembram o objeto aberto.
 - [ ] Chats de criacao: sem seletores, campo vazio, ferramentas fixas, painel ao lado, mudanca ao vivo, fora da lista comum.
 - [ ] Todo campo de chat com agente usa o compositor do chat principal (visual, enviar, anexos).
+- [ ] Campos de edicao mantem texto, cursor e tamanho durante re-render e ao perder o foco; crescem com o conteudo.
 - [ ] Cards clicaveis por inteiro; nada desalinhado ou flutuando.
 - [ ] Prints a 100% e 150% conferidos.
 - [ ] Textos curtos, sem jargao, erros com acao.
