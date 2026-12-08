@@ -47,6 +47,8 @@ Como aplicar:
 - Agrupe por proximidade: acoes que agem sobre o mesmo objeto ficam juntas no cabecalho dele, nao espalhadas pela pagina.
 - Alinhamento e obrigatorio: botoes de uma barra na mesma linha de base e altura. Desalinhamento de poucos pixels e notado.
 - Nada "flutuando no meio do nada": todo controle pertence visualmente a algo (o "+" de adicionar etapa fica grudado na seta/no fim do fluxo, nao solto no canvas).
+- **Contagem regressiva fica dentro do botao que ela bloqueia** (ex.: "Abrir de novo em 47 s" no proprio botao, desabilitado ate zerar). Tempo que bloqueia uma acao e nivel 1: e o que a pessoa precisa saber para agir, entao ganha mais enfase que o texto em volta.
+- **Avisos e explicacoes ficam abaixo de todos os botoes da acao**, nunca entre eles. A sequencia e: informacao principal, botoes (primario e Cancelar juntos), depois o aviso em tom menor.
 - Escolhas curtas que abrem a partir de um botao (lista de itens para marcar, "o que voce quer mudar?") viram **popover flutuante** ancorado no botao, que fecha com clique fora ou Esc, em vez de uma secao inline que empurra a pagina.
 - Visual de referencia: limpo, tipo ferramentas como Plain/Linear. Quando o Alan citar uma referencia, estude a composicao dela (pode abrir e capturar), siga a estrutura e nao copie marca.
 
@@ -119,6 +121,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 ## Red flags
 
 - Dois botoes primarios na mesma area.
+- Contador de tempo fora do botao que ele bloqueia; aviso ou explicacao entre dois botoes.
 - Historico, conversas antigas ou aviso informativo no meio da tela, acima ou entre o conteudo principal.
 - Controle solto/flutuando sem ancora visual; botoes desalinhados.
 - Chat de criacao com seletor de conectores, prompt pre-preenchido ou aberto como conversa comum.
@@ -131,6 +134,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 
 - [ ] Existe uma tabela de tiers e a ordem visual bate com ela.
 - [ ] Um so primario e um so Cancelar por area.
+- [ ] Contagem regressiva dentro do botao; avisos abaixo de todos os botoes.
 - [ ] Nivel 4 (historico, conversas, avisos) fora da area principal.
 - [ ] Voltar/Avancar funcionam e lembram o objeto aberto.
 - [ ] Chats de criacao: sem seletores, campo vazio, ferramentas fixas, painel ao lado, mudanca ao vivo, fora da lista comum.
