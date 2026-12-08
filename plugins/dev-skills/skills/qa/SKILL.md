@@ -55,6 +55,7 @@ node scripts/cdp.mjs ctext "Novo agente"      # clica pelo texto visivel
 node scripts/cdp.mjs type "qa-0612-agente"
 node scripts/cdp.mjs wait "Parar" 30 && node scripts/cdp.mjs gone "Parar" 300   # agente comecou / terminou
 node scripts/cdp.mjs dialogs read             # textos dos dialogos que apareceram
+node scripts/cdp.mjs fold                     # campos e botoes de paineis/popovers/dialogos a vista sem rolar em 911x459
 ```
 
 `CDP_TARGET` escolhe a janela (trecho do titulo ou url) quando ha mais de uma.
@@ -85,6 +86,7 @@ Para **cada etapa** registre uma linha e um print:
 - **Dialogos nativos** (`window.confirm`/`alert`) travam a automacao. Ative `dialogs on` antes de clicar em excluir/sair e registre o texto do dialogo no log: a mensagem tambem e UX.
 - **Esperar o agente olhando a tela**, nao com `sleep`: espere o botao Parar aparecer e sumir, ou um cartao de permissao/aprovacao, sempre com timeout. Timeout estourado e achado (espera longa demais), nao motivo para repetir em silencio.
 - **O agente trocar de tela no meio** (abrir outra aba, navegar sozinho, fechar o painel) e achado de QA. Registre com print; nao "conserte" voltando sem anotar.
+- **Clique pelo seletor rola sozinho.** Automacao (CDP, Playwright, chrome-devtools-mcp) rola ate o elemento antes de clicar, e a janela do teste costuma ser grande. Um Enviar que a pessoa so ve rolando passa batido nos prints. Em toda tela com painel ao lado, popover ou dialogo, rode `fold` (pior caso comum: notebook 1366x768 com zoom de 150%, 911x459 de CSS) antes de agir. Campo ou acao principal fora da tela e achado de QA, com o elemento no log.
 - **Escala de tela (DPR):** coordenadas de print estao em pixels fisicos; clique usa pixels CSS. Divida pelo `dpr` que o `ui` mostra antes de clicar numa posicao tirada de um print.
 - **Escolhas automaticas do app** (modelo, pasta, conector, nome gerado) so aparecem lendo a saida. Leia o texto da resposta e registre o que o app escolheu sem perguntar.
 
@@ -157,6 +159,7 @@ qa/<feature>/<AAAA-MM-DD>/
 ## Red Flags
 
 - Caso marcado `ok` sem print do resultado final.
+- Painel, popover ou dialogo aprovado sem `fold`; achar o botao so depois de rolar e nao anotar.
 - Contagem de cliques estimada em vez de contada.
 - Critico recebendo diff, codigo, status de caso ou "o que eu acho".
 - `sleep` fixo esperando o agente em vez de esperar algo na tela.
@@ -167,6 +170,7 @@ qa/<feature>/<AAAA-MM-DD>/
 
 - [ ] `journey-map.md` cobre entidade x modo x operacao, e os cortes estao justificados.
 - [ ] Todo caso tem tabela de etapas, cliques, tempo e prints antes/depois.
+- [ ] Toda tela com painel, popover ou dialogo passou no `fold` (campos e acoes principais a vista sem rolar em 911x459).
 - [ ] `report.md` compara agente vs manual e criar vs iterar.
 - [ ] Cada ciclo tem `critic-input-cycle-N.md` sem vereditos do executor e `critique-cycle-N.md` vindo de um critico Fable 5.2 so com essa entrada.
 - [ ] Casos afetados foram reexecutados apos as melhorias, com antes -> depois.

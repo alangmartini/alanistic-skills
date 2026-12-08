@@ -11,6 +11,8 @@
 //   node cdp.mjs wait "texto" [sec]      wait until text is visible (exit 1 on timeout)
 //   node cdp.mjs gone "Parar" [sec]      wait until text disappears
 //   node cdp.mjs dialogs on|read         auto-answer confirm/alert/prompt, record their text
+//   node cdp.mjs fold [WxH]               inputs/buttons of panels, popovers and dialogs visible without scrolling
+//                                        at 911x459 (1366x768 at 150% zoom) by default; exit 1 when something is off-screen
 //   node cdp.mjs eval "<js expr>"
 // Env: CDP_PORT (9222), CDP_TARGET (substring of url/title), QA_CASE (case id), QA_LOG (qa-actions.jsonl)
 import { appendFileSync, writeFileSync } from 'node:fs';
@@ -49,6 +51,136 @@ const H = `(() => {
   const box = (e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) }; };
   return { vis, label, box };
 })()`;
+
+// "Main action visible without scrolling": in a sticky/fixed region (or [data-keep-in-view]) every input
+// and button sits inside the window with the screen at its opening scroll position; in a dialog in the
+// page flow, its inputs and buttons fit the window together. Controls inside a list that scrolls within
+// the region are skipped. Selector clicks scroll by themselves, so screenshots alone never catch this.
+function keepInViewProblems() {
+    const problems = [];
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const shown = (element) => {
+        if (!element.getClientRects().length)
+            return false;
+        // checkVisibility também vê o conteúdo de um <details> fechado.
+        const check = element.checkVisibility;
+        if (check && !check.call(element, { contentVisibilityAuto: true, opacityProperty: true, visibilityProperty: true }))
+            return false;
+        const style = getComputedStyle(element);
+        return style.visibility !== 'hidden' && Number(style.opacity) > 0.01;
+    };
+    const scrolls = (element) => {
+        const style = getComputedStyle(element);
+        return (/(auto|scroll|overlay)/.test(style.overflowY) && element.scrollHeight - element.clientHeight > 1)
+            || (/(auto|scroll|overlay)/.test(style.overflowX) && element.scrollWidth - element.clientWidth > 1);
+    };
+    const describe = (element) => {
+        const html = element;
+        const label = (html.getAttribute('aria-label') || html.placeholder || html.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+        const id = html.id ? `#${html.id}` : '';
+        const cls = !id && typeof html.className === 'string' && html.className.trim() ? `.${html.className.trim().split(/\s+/)[0]}` : '';
+        return `${element.tagName.toLowerCase()}${id}${cls}${label ? ` "${label}"` : ''}`;
+    };
+    // O pedaço da janela que o ancestral deixa ver na vertical.
+    const visibleBand = (element) => {
+        let top = 0, bottom = vh;
+        for (let node = element.parentElement; node && node !== document.documentElement; node = node.parentElement) {
+            const style = getComputedStyle(node);
+            if (style.overflowY !== 'visible') {
+                const clip = node.getBoundingClientRect();
+                top = Math.max(top, clip.top);
+                bottom = Math.min(bottom, clip.bottom);
+            }
+            // Camada fixa ou de cima (modal, popover): os ancestrais não a cortam.
+            if (style.position === 'fixed' || node.matches(':modal, :popover-open'))
+                break;
+        }
+        return { top, bottom };
+    };
+    // Fixas: grudam (sticky), não rolam (fixed) ou foram marcadas. Soltas:
+    // diálogos no meio da página, que a pessoa rola até ver.
+    const pinned = new Set(document.querySelectorAll('[data-keep-in-view]'));
+    for (const element of document.querySelectorAll('body *')) {
+        const position = getComputedStyle(element).position;
+        if (position === 'sticky' || position === 'fixed')
+            pinned.add(element);
+    }
+    const loose = new Set([...document.querySelectorAll('dialog[open], [role="dialog"], [role="alertdialog"]')].filter((element) => !pinned.has(element)));
+    const isRegion = (element) => pinned.has(element) || loose.has(element);
+    // Cada campo ou botão pertence à região mais próxima que o contém, e fica
+    // de fora quando mora numa lista que rola dentro dela.
+    const byRegion = new Map();
+    for (const control of document.querySelectorAll('textarea, input:not([type="hidden"]), select, button, [role="button"], [contenteditable="true"]')) {
+        if (!shown(control) || control.closest('[aria-hidden="true"], [inert]'))
+            continue;
+        let region = null;
+        let inner = false;
+        for (let node = control.parentElement; node; node = node.parentElement) {
+            if (isRegion(node)) {
+                region = node;
+                break;
+            }
+            if (scrolls(node))
+                inner = true;
+        }
+        if (!region || inner || !shown(region))
+            continue;
+        if (!byRegion.has(region))
+            byRegion.set(region, []);
+        byRegion.get(region).push(control);
+    }
+    const report = (region, controls, detail) => {
+        const names = controls.slice(0, 4).map(describe).join(', ') + (controls.length > 4 ? ` e mais ${controls.length - 4}` : '');
+        problems.push({ kind: 'fora da tela sem rolar', element: describe(region), detail: `${names}: ${detail}` });
+    };
+    for (const [region, controls] of byRegion) {
+        if (pinned.has(region)) {
+            // A posição em que a tela abre: os contêineres que rolam em volta da
+            // região vão para o topo, mede e volta. Síncrono: nada disso é pintado.
+            const saved = [];
+            for (let node = region.parentElement; node; node = node.parentElement) {
+                if (node.scrollTop)
+                    saved.push([node, node.scrollTop]);
+            }
+            if (document.scrollingElement?.scrollTop)
+                saved.push([document.scrollingElement, document.scrollingElement.scrollTop]);
+            for (const [node] of saved)
+                node.scrollTop = 0;
+            try {
+                const box = region.getBoundingClientRect();
+                // Uma região que nem começa na janela é rolagem normal da página.
+                if (box.top >= vh - 1 || box.bottom <= 0 || box.left >= vw - 1 || box.right <= 0)
+                    continue;
+                const out = controls.filter((control) => {
+                    const rect = control.getBoundingClientRect();
+                    const band = visibleBand(control);
+                    return rect.bottom > band.bottom + 1 || rect.top < band.top - 1 || rect.right > vw + 1 || rect.left < -1;
+                });
+                if (out.length) {
+                    const lowest = Math.max(...out.map((control) => control.getBoundingClientRect().bottom));
+                    report(region, out, `fora do que se vê numa janela de ${vw}x${vh} sem rolar (até ${Math.round(lowest - vh)}px abaixo da borda)`);
+                }
+            }
+            finally {
+                for (const [node, top] of saved)
+                    node.scrollTop = top;
+            }
+        }
+        else {
+            // Solta: rolar até ela é normal, mas o campo e o botão têm que caber
+            // juntos no pedaço visível de quem a contém.
+            const rects = controls.map((control) => control.getBoundingClientRect());
+            const span = Math.max(...rects.map((rect) => rect.bottom)) - Math.min(...rects.map((rect) => rect.top));
+            const band = visibleBand(region);
+            const room = band.bottom - band.top;
+            if (span > room + 1)
+                report(region, controls, `ocupam ${Math.round(span)}px de altura e só cabem ${Math.round(room)}px numa janela de ${vw}x${vh}: não dá para ver todos sem rolar`);
+        }
+    }
+    return problems;
+}
+const FOLD = `(${keepInViewProblems.toString()})()`;
 
 async function click(c, x, y) {
   for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased'])
@@ -163,12 +295,26 @@ try {
       log({ action: 'dialogs', answer });
       break;
     }
+    case 'fold': {
+      const [width, height] = (args[0] || '911x459').split('x').map(Number);
+      await c.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 0, mobile: false });
+      try {
+        await c.js('new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))');
+        const problems = await c.js(FOLD);
+        log({ action: 'fold', viewport: `${width}x${height}`, problems: problems.length });
+        for (const p of problems) console.log(`${p.element}: ${p.detail}`);
+        if (problems.length) process.exitCode = 1;
+      } finally {
+        await c.send('Emulation.clearDeviceMetricsOverride');
+      }
+      break;
+    }
     case 'eval': {
       console.log(JSON.stringify(await c.js(args[0]), null, 1));
       break;
     }
     default:
-      console.error('commands: targets ui shot click ctext type key wait gone dialogs eval');
+      console.error('commands: targets ui shot click ctext type key wait gone dialogs fold eval');
       process.exitCode = 2;
   }
 } finally {
