@@ -45,6 +45,7 @@ Como aplicar:
 - **Um so Cancelar por tela/etapa.**
 - O problema de uma tela feia costuma ser composicao, nao tokens: titulo de pagina grande de verdade, menos caixas com borda, menos texto pequeno, espaco separando grupos. Um teste com gerador de frontend mostrou isso: com as mesmas cores e fonte, so a hierarquia nova ja deixou a tela boa.
 - Agrupe por proximidade: acoes que agem sobre o mesmo objeto ficam juntas no cabecalho dele, nao espalhadas pela pagina.
+- **Espacamento vertical uniforme** (erro comum). Use uma escala fixa de espacos e aplique sempre a mesma: o espaco entre rotulo e campo e igual em todos os campos; o espaco entre um campo (com sua ajuda) e o rotulo do proximo e igual em todo o formulario e claramente maior que o rotulo-campo, para o rotulo ficar perto do que ele nomeia. Nenhum rotulo colado no campo ou na ajuda de cima; texto de ajuda fica colado no seu campo; toggles, selects e campos de texto seguem o mesmo ritmo; uma secao recolhivel (ex.: "Opcoes avancadas") nao cria buraco maior que os outros. Confira no print medindo os vaos, nao a olho.
 - Alinhamento e obrigatorio: botoes de uma barra na mesma linha de base e altura. Desalinhamento de poucos pixels e notado.
 - Nada "flutuando no meio do nada": todo controle pertence visualmente a algo (o "+" de adicionar etapa fica grudado na seta/no fim do fluxo, nao solto no canvas).
 - **Contagem regressiva fica dentro do botao que ela bloqueia** (ex.: "Abrir de novo em 47 s" no proprio botao, desabilitado ate zerar). Tempo que bloqueia uma acao e nivel 1: e o que a pessoa precisa saber para agir, entao ganha mais enfase que o texto em volta.
@@ -122,6 +123,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 
 - Dois botoes primarios na mesma area.
 - Contador de tempo fora do botao que ele bloqueia; aviso ou explicacao entre dois botoes.
+- Vaos verticais diferentes entre campos do mesmo formulario; rotulo colado no campo ou na ajuda de cima.
 - Historico, conversas antigas ou aviso informativo no meio da tela, acima ou entre o conteudo principal.
 - Controle solto/flutuando sem ancora visual; botoes desalinhados.
 - Chat de criacao com seletor de conectores, prompt pre-preenchido ou aberto como conversa comum.
@@ -135,6 +137,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - [ ] Existe uma tabela de tiers e a ordem visual bate com ela.
 - [ ] Um so primario e um so Cancelar por area.
 - [ ] Contagem regressiva dentro do botao; avisos abaixo de todos os botoes.
+- [ ] Espacamento vertical uniforme (rotulo-campo igual em todos; campo-proximo rotulo igual e maior).
 - [ ] Nivel 4 (historico, conversas, avisos) fora da area principal.
 - [ ] Voltar/Avancar funcionam e lembram o objeto aberto.
 - [ ] Chats de criacao: sem seletores, campo vazio, ferramentas fixas, painel ao lado, mudanca ao vivo, fora da lista comum.
