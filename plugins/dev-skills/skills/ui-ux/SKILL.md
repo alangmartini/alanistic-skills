@@ -90,7 +90,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - Campo que aceita variaveis/marcadores tem um "?" ao lado listando todas as variaveis possiveis, com inserir em um clique.
 - Sempre haja **Salvar** explicito quando ha edicao, alem de Executar; e um "Executar agora" quando o objeto roda.
 - Selecao multipla para acoes em lote (excluir/mover varios); pastas/grupos para organizar listas que crescem.
-- **Campo de edicao nunca perde o que a pessoa digita.** Re-render, atualizacao de dados ou poll nao podem sobrescrever o rascunho nem tirar o foco/cursor; o texto so e trocado por fora quando a pessoa salva ou descarta. O campo nao volta ao tamanho original ao perder o foco, cresce sozinho com o conteudo (sem alca de redimensionar) e usa o mesmo visual do compositor do chat principal.
+- **Campo de edicao nunca perde o que a pessoa digita.** Re-render, atualizacao de dados ou poll nao podem sobrescrever o rascunho nem tirar o foco/cursor; o texto so e trocado por fora quando a pessoa salva ou descarta. O campo nao volta ao tamanho original ao perder o foco, cresce sozinho com o conteudo (sem alca de redimensionar) e usa o mesmo visual do compositor do chat principal. Uma pintura da tela nunca recria o campo em edicao, editar um campo nao trava os outros, e um erro ao salvar mostra a mensagem sem apagar o rascunho.
 - Clique nunca se perde: a tela nao se redesenha entre apertar e soltar o mouse.
 
 ## 6. Fluxos e consistencia
@@ -108,7 +108,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 
 - Curto. Rotulos de uma ou duas palavras; descricoes de uma linha. Corte texto explicativo que repete o que a tela ja mostra.
 - Linguagem da pessoa, nao do codigo: sem ids, sem jargao interno, sem nomes de campo.
-- Erros em linguagem humana, com o que fazer, nunca o codigo cru em ingles.
+- Erros em linguagem humana, com o que fazer, nunca o codigo cru em ingles. Codigo interno (ids de erro, nomes de excecao) nunca aparece para a pessoa; o texto tecnico, quando util para suporte, fica dobrado em "Ver o motivo".
 - Estado honesto: o que a pessoa parou aparece "Parado por voce", nao "Falhou".
 - Confirmacoes na propria pagina ("Salvo", "Excluir X?"), nao dialogos nativos do sistema.
 
@@ -141,7 +141,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - Mesmo estado dito duas vezes na linha; "concluido em Xs" ou contagem de arquivos em destaque depois que a operacao terminou.
 - Tela sem Voltar; edicao in-section que empurra a lista; criacao que recomeca do zero.
 - Zoom que afeta o app inteiro quando a pessoa queria so o canvas.
-- Texto longo explicando a tela; erro cru; jargao interno.
+- Texto longo explicando a tela; erro cru ou codigo interno visivel; jargao interno.
 - Card em que so o titulo e clicavel.
 
 ## Verification
