@@ -38,7 +38,7 @@ Como aplicar:
 3. Exemplo real: a lista "Conversas com o agente" de uma pagina de criacao e **nivel 4**. Ela nao fica no meio da tela entre os botoes e a lista principal; vai para outra aba horizontal ou para um link "Conversas anteriores".
 4. Avisos informativos (ex.: "Experimental") sao nivel 4: selo pequeno ou linha discreta, nunca uma caixa larga que empurra o conteudo.
 5. Quando falta espaco (janela baixa, zoom alto), esconda primeiro o nivel 4, depois o 3. O nivel 1 nunca some nem rola para fora.
-6. **Nada repetido embaixo de cada item de lista ou conversa.** Metadados do objeto (skills, conectores, modelo, pasta) sao nivel 3: ficam num icone "i" dentro de um circulo, um por objeto, que abre um balao com tudo. Atalho que ja existe no topo da tela nao se repete em cada item.
+6. **Nada repetido embaixo de cada item de lista ou conversa.** Metadados do objeto (skills, conectores, modelo, pasta) sao nivel 3: ficam num icone "i" dentro de um circulo, um por objeto, que abre um balao com tudo. Atalho que ja existe no topo da tela nao se repete em cada item. Avisos informativos que nao pedem acao agora (ex.: "conector X indisponivel, o chat segue sem ele") tambem vao para esse "i", numa secao Avisos, e o icone ganha um ponto discreto quando ha aviso; nunca caixa amarela no fluxo.
 7. **Sugestao ou dica e nivel 4.** Nunca um cartao no meio do fluxo. Vira uma dica flutuante discreta num canto que nao cobre o campo nem a acao principal, com X (fecha so ali) e "Nao mostrar mais" (persistido; Configuracoes religa). A acao sugerida continua disponivel num menu.
 
 ## 2. Hierarquia e composicao
@@ -155,7 +155,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - [ ] Contagem regressiva dentro do botao; avisos abaixo de todos os botoes.
 - [ ] Espacamento vertical uniforme (rotulo-campo igual em todos; campo-proximo rotulo igual e maior), inclusive em secoes recolhidas, vindo do token compartilhado.
 - [ ] Nivel 4 (historico, conversas, avisos) fora da area principal.
-- [ ] Metadados por item atras de um "i"; dicas flutuantes com X e "Nao mostrar mais".
+- [ ] Metadados e avisos sem acao por item atras de um "i" (com ponto quando ha aviso); dicas flutuantes com X e "Nao mostrar mais".
 - [ ] Voltar/Avancar funcionam e lembram o objeto aberto.
 - [ ] Chats de criacao: sem seletores, campo vazio, ferramentas fixas, painel ao lado, mudanca ao vivo, fora da lista comum.
 - [ ] Todo campo de chat com agente usa o compositor do chat principal (visual, enviar, anexos).
