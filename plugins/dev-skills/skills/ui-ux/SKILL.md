@@ -121,6 +121,14 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - Quando faltar espaco, recolha por tier (secao 1): nivel 4, depois 3.
 - Acao principal a vista sem rolar: em painel ao lado, painel que gruda, popover e dialogo, os campos de entrada e as acoes principais (Enviar, Salvar, Confirmar) aparecem inteiros na janela sem rolar a pagina, num notebook 1366x768 com zoom de 150% (911x459 de CSS). O que cresce (historico, lista) rola por dentro; o campo e os botoes ficam fixos. Nunca dimensione um painel com `calc(100vh - Npx)` adivinhando o que fica acima dele. Automatize a conferencia (medida de DOM nesse tamanho) no teste de layout e na validacao: clique por seletor rola sozinho e esconde o defeito.
 
+## Em analise
+
+Visto 1x cada. Antes de aplicar, avalie se a situacao atual se parece com o contexto; na duvida, pergunte ao Alan.
+
+- Considerar abrir a janela flutuante de edicao ao lado do item, sem cobrir a linha que esta sendo editada, e deixar arrastar pelo titulo, sempre dentro da tela e sem perder o que foi digitado. Confira numa janela baixa com zoom: quando ela nao cabe abaixo nem acima do botao, nao pode ir parar no canto. (visto 1x, 2026-12-24)
+- Considerar mostrar informacao por dia como calendario (um bloco por mes, semanas em linhas, dias da semana em colunas), e nao como uma fileira de dias. (visto 1x, 2026-12-24)
+- Considerar que um resumo so diga "tudo certo" quando cobre o periodo inteiro que aparece na tela; se vale so para uma parte, diga desde quando ou ate quando. (visto 1x, 2026-12-24)
+
 ## Processo
 
 1. **Tier table:** liste os elementos e o nivel de cada um (secao 1). Inclua no PR ou na spec.
