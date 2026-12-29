@@ -48,7 +48,7 @@ Como aplicar:
 - O problema de uma tela feia costuma ser composicao, nao tokens: titulo de pagina grande de verdade, menos caixas com borda, menos texto pequeno, espaco separando grupos. Um teste com gerador de frontend mostrou isso: com as mesmas cores e fonte, so a hierarquia nova ja deixou a tela boa.
 - Agrupe por proximidade: acoes que agem sobre o mesmo objeto ficam juntas no cabecalho dele, nao espalhadas pela pagina.
 - **Espacamento vertical uniforme** (erro comum). Use uma escala fixa de espacos e aplique sempre a mesma: o espaco entre rotulo e campo e igual em todos os campos; o espaco entre um campo (com sua ajuda) e o rotulo do proximo e igual em todo o formulario e claramente maior que o rotulo-campo, para o rotulo ficar perto do que ele nomeia. Nenhum rotulo colado no campo ou na ajuda de cima; texto de ajuda fica colado no seu campo; toggles, selects e campos de texto seguem o mesmo ritmo; uma secao recolhivel (ex.: "Opcoes avancadas") nao cria buraco maior que os outros. Vale tambem dentro de secoes recolhidas e blocos condicionais. O espaco vem de um token/componente compartilhado, nunca de gap avulso por tela. Cuidado com `<details>`: gap nele nao chega aos filhos; ponha os campos num conteiner proprio. Confira no print medindo os vaos, nao a olho.
-- Alinhamento e obrigatorio: botoes de uma barra na mesma linha de base e altura. Desalinhamento de poucos pixels e notado.
+- Alinhamento e obrigatorio: botoes de uma barra na mesma linha de base e altura. Desalinhamento de poucos pixels e notado. **Meca num teste, nao a olho:** topo e altura de cada controle, em cada pagina, visao e largura em que ele aparece. A altura vem de um token do proprio componente, para o CSS geral de uma pagina nao mudar o mesmo botao de tamanho.
 - Nada "flutuando no meio do nada": todo controle pertence visualmente a algo (o "+" de adicionar etapa fica grudado na seta/no fim do fluxo, nao solto no canvas).
 - **Contagem regressiva fica dentro do botao que ela bloqueia** (ex.: "Abrir de novo em 47 s" no proprio botao, desabilitado ate zerar). Tempo que bloqueia uma acao e nivel 1: e o que a pessoa precisa saber para agir, entao ganha mais enfase que o texto em volta.
 - **Avisos e explicacoes ficam abaixo de todos os botoes da acao**, nunca entre eles. A sequencia e: informacao principal, botoes (primario e Cancelar juntos), depois o aviso em tom menor.
@@ -102,6 +102,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - Fluxos parecidos sao **iguais**: dois conectores que fazem OAuth tem o mesmo cadastro, os mesmos rotulos e os mesmos estados.
 - O estado fica na linha do item (Conectado como X / Sessao expirada / Falha) com a acao ali mesmo; erro aparece junto do item que falhou, dizendo o que fazer.
 - A mesma lista e a mesma em todo lugar (ex.: conectores nao podem aparecer numa tela e sumir em outra).
+- **Uma coisa, um nome, em todas as paginas.** O estado tem o nome da acao que leva a ele (o botao "Approve" leva a "Approved", nunca a "Ok"). Status, botao, dialogo, arquivo exportado e texto de ajuda usam a mesma palavra. Antes de criar um rotulo, procure como o produto ja chama aquilo; ao renomear, troque em todas as paginas e mantenha valendo o que ja foi salvo com o nome antigo.
 - Paridade entre superficies: o que existe no web/portal tambem tem de existir no app, e vice-versa.
 - Defaults uteis: nada pre-escolhido arbitrariamente (ex.: primeiro item da lista); entradas opcionais de verdade (pode nao ter texto nem parametro, so um botao de executar).
 - Tudo que a UI faz tambem e possivel pelo agente (ferramenta/MCP do produto). A UI nao pode ter capacidade que o agente nao tem.
@@ -137,7 +138,8 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - Contador de tempo fora do botao que ele bloqueia; aviso ou explicacao entre dois botoes.
 - Vaos verticais diferentes entre campos do mesmo formulario; rotulo colado no campo ou na ajuda de cima; gap avulso por tela em vez do token de espaco compartilhado.
 - Historico, conversas antigas ou aviso informativo no meio da tela, acima ou entre o conteudo principal.
-- Controle solto/flutuando sem ancora visual; botoes desalinhados.
+- Controle solto/flutuando sem ancora visual; botoes desalinhados, ou o mesmo botao com altura diferente em outra pagina.
+- A mesma coisa com dois nomes (botao "Approve", status "Ok").
 - Chat de criacao com seletor de conectores, prompt pre-preenchido ou aberto como conversa comum.
 - Campo de chat com agente que e uma textarea crua, sem botao de enviar ou sem anexos.
 - Campo de edicao que reseta o texto ou o tamanho enquanto a pessoa escreve ou ao clicar fora.
@@ -163,6 +165,8 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - [ ] Todo campo de chat com agente usa o compositor do chat principal (visual, enviar, anexos).
 - [ ] Campos de edicao mantem texto, cursor e tamanho durante re-render e ao perder o foco; crescem com o conteudo.
 - [ ] Cards clicaveis por inteiro; nada desalinhado ou flutuando.
+- [ ] Um teste mede topo e altura dos controles em cada pagina, visao e largura.
+- [ ] Cada coisa tem um nome so em todas as paginas, nos dialogos e no que se exporta.
 - [ ] Prints a 100% e 150% conferidos.
 - [ ] Textos curtos, sem jargao, erros com acao.
 - [ ] O que a UI faz tambem da para fazer pelo agente.
