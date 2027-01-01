@@ -114,6 +114,7 @@ Chat que cria ou configura algo do produto (workflow, agente, rotina, marketplac
 - Linguagem da pessoa, nao do codigo: sem ids, sem jargao interno, sem nomes de campo.
 - Erros em linguagem humana, com o que fazer, nunca o codigo cru em ingles. Codigo interno (ids de erro, nomes de excecao) nunca aparece para a pessoa; o texto tecnico, quando util para suporte, fica dobrado em "Ver o motivo".
 - Estado honesto: o que a pessoa parou aparece "Parado por voce", nao "Falhou".
+- **Comparacao em linhas, nao em frase.** Uma linha curta por opcao, todas no mesmo formato ("128 GB, 16 vCPUs: $2.05 /hr"), a melhor primeiro, e a diferenca embaixo ("You save $237.60 a month."). Nunca "X com A, em vez de Y com B". (2027-01-01)
 - Confirmacoes na propria pagina ("Salvo", "Excluir X?"), nao dialogos nativos do sistema.
 
 ## 8. Escala e zoom
